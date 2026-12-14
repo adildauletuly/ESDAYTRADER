@@ -103,7 +103,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
 .rleft{padding-right:44px}
 .isw{border-left:1px solid var(--line);padding-left:44px;display:flex;flex-direction:column;justify-content:center}
 .isw .rgrid.two{border:0;background:transparent;gap:0}
-.isw .rgrid.two > div{background:transparent;margin:0 -32px 0 -44px;padding:18px 32px 18px 44px}
+.isw .rgrid.two > div{background:transparent;margin:0 -32px 0 -44px;padding:14px 32px 14px 44px}
 .isw .rgrid.two > div + div{border-top:1px solid var(--line)}
 .tip .tkp{color:var(--mute);margin-left:4px}
 .tk{padding-bottom:8px;border-left:1px solid var(--line);padding-left:26px}
@@ -314,6 +314,7 @@ const TX = {
     ariaSec: "Results chart", ariaChart: "P&L chart", ariaDd: "Drawdown",
     typeLabel: "Trading style", type: "Intraday scalping",
     execLabel: "Execution approach", exec: "Discretionary execution within systematic rules",
+    methLabel: "Trading methodology", meth: "Volume analysis",
     termsLabel: "Trade parameters", terms: [["TP", "10 ticks ($125)"], ["SL", "20 ticks ($250)"]],
     specs: [["Trading window", "09:30–11:00 ET, NY"], ["Position size", "1 contract, no reinvestment"], ["Tick value", "$12.50"], ["Commission", "$4 per trade, deducted"]],
     scaleCaption: "Potential instruments and markets for scaling the strategy",
@@ -354,6 +355,7 @@ const TX = {
     ariaSec: "График результатов", ariaChart: "График P&L", ariaDd: "Просадка",
     typeLabel: "Тип торговли", type: "Внутридневной скальпинг",
     execLabel: "Подход к исполнению", exec: "Дискреционное исполнение по системным правилам",
+    methLabel: "Метод анализа", meth: "Объёмный анализ",
     termsLabel: "Условия сделки", terms: [["TP", "10 тиков ($125)"], ["SL", "20 тиков ($250)"]],
     specs: [["Торговое окно", "09:30–11:00 ET, NY"], ["Объём", "1 контракт, без реинвестирования"], ["Стоимость тика", "$12,50"], ["Комиссия", "$4 за сделку, учтена"]],
     scaleCaption: "Потенциальные инструменты и рынки для масштабирования стратегии",
@@ -874,7 +876,7 @@ function renderIntro() {
   document.title = X.title;
   $("rinst").textContent = X.rinst(live.name);   // что за инструмент — в строке заголовка результата
   $("curInst").textContent = live.sym;
-  $("fixed").innerHTML = [[X.typeLabel, X.type], [X.execLabel, X.exec]].map(c => `<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join("");   // статичные описания стратегии
+  $("fixed").innerHTML = [[X.typeLabel, X.type], [X.execLabel, X.exec], [X.methLabel, X.meth]].map(c => `<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join("");   // статичные описания стратегии
   const cells = [[X.periodLabel, `<b id="period">—</b>`]].concat(X.specs.map(p => [p[0], `<b>${p[1]}</b>`]));
   cells.push([X.termsLabel, X.terms.map(t => `<p class="sp"><i>${t[0]}</i><b>${t[1]}</b></p>`).join("")]);
   $("cap").innerHTML = cells.map(c => `<div><span>${c[0]}</span>${c[1]}</div>`).join("");

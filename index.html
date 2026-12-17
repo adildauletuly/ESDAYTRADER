@@ -32,8 +32,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
 .rl::before{content:"";width:28px;height:1px;background:var(--brass)}
 .tag{font-style:normal;color:var(--ink);border:1px solid var(--brass);padding:2px 9px;letter-spacing:.14em}
 .csign{font-size:.46em;vertical-align:.78em;margin-right:.1em;opacity:.8}
-.numrow{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 30px;margin:20px 0 26px}
-#total{font:400 clamp(52px,6.4vw,112px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0}
+.numrow{display:flex;align-items:flex-end;flex-wrap:nowrap;gap:0 24px;margin:20px 0 26px;white-space:nowrap}
+#total{font:400 clamp(40px,4.4vw,88px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0}
 .nb{white-space:nowrap}
 .cal{position:relative;background:var(--panel);border:1px solid var(--line);padding:6px 22px 12px}
 .cal-scroll{max-height:620px;overflow:auto;padding-right:12px}
@@ -107,10 +107,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
 .isw .rgrid.two > div{background:transparent;margin:0 -32px 0 -44px;padding:14px 32px 14px 44px}
 .isw .rgrid.two > div + div{border-top:1px solid var(--line)}
 .tip .tkp{color:var(--mute);margin-left:4px}
-.tk{padding-bottom:8px;border-left:1px solid var(--line);padding-left:26px}
+.tk{padding-bottom:8px;border-left:1px solid var(--line);padding-left:22px}
 .tk:empty{display:none}
 .tk span{display:block;font:500 10.5px "IBM Plex Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.tk b{font:400 clamp(30px,3.6vw,52px)/1 Newsreader,Georgia,serif}
+.tk b{font:400 clamp(24px,2.6vw,42px)/1 Newsreader,Georgia,serif}
 #total small{font-size:.32em;margin-left:.3em}
 .instbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0}
 .instbox summary::-webkit-details-marker{display:none}
@@ -188,6 +188,10 @@ html{-webkit-text-size-adjust:100%}
   .groups{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+  #total{font-size:38px}
+  .tk b{font-size:22px}
+  .tk{padding-left:14px}
+  .numrow{gap:0 14px}
   .ug{grid-template-columns:1fr}
   .ur{flex-direction:column;gap:5px}
   .rl2{width:auto;padding-top:0}

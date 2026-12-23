@@ -136,7 +136,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
 .rt{flex:1}
 .ui{display:inline-block;margin:0 12px 5px 0;font-size:11.5px;color:var(--ink);letter-spacing:.02em}
 .ui.more{font-size:9.5px;color:var(--mute)}
-.groups{position:absolute;right:0;top:calc(100% + 10px);z-index:20;width:min(900px,calc(100vw - 28px));max-height:72vh;overflow:auto;display:block;margin:0;padding:16px 20px 12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5);text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:var(--ink);overflow-x:hidden}
+.groups{position:absolute;right:0;top:calc(100% + 10px);z-index:20;width:min(680px,calc(100vw - 28px));max-height:72vh;overflow:auto;display:block;margin:0;padding:16px 20px 12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5);text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:var(--ink);overflow-x:hidden}
 .pos{color:var(--gain)}.neg{color:var(--loss)}
 .chartwrap{background:var(--panel);border:1px solid var(--line);padding:20px 20px 12px;position:relative}
 .tabs{display:flex;gap:4px;margin-bottom:8px}
@@ -327,8 +327,8 @@ const TX = {
     theses: [
       ["Core", "The base strategy trades ES; results are published daily."],
       ["Potential", "The approach can be applied to other liquid instruments: CME and Eurex futures, 0DTE options."],
-      ["Required", "Separate research for each instrument: price behavior, volatility profile, parameter calibration (quantitative research)."],
-      ["Audience", "Hedge funds, family offices, investment funds, proprietary trading firms."]
+      ["Required", "Separate research for each instrument and parameter calibration (quantitative research)."],
+      ["Audience", "Hedge Funds, Family Offices, Investment Funds, Proprietary Trading Firms."]
     ],
     fut: { title: "Futures", note: "CME Group · Eurex", idx: "Indices", met: "Metals & oil", fx: "Currencies", bond: "Bonds" },
     opt: { title: "0DTE options", note: "US exchanges · OCC clearing", idx: "Indices", etf: "ETFs", stk: "Stocks" },
@@ -368,8 +368,8 @@ const TX = {
     theses: [
       ["Основа", "Базовая стратегия по ES, результаты публикуются ежедневно."],
       ["Потенциал", "Подход может быть применён к другим ликвидным инструментам: фьючерсам CME и Eurex, опционам 0DTE."],
-      ["Что требуется", "Отдельное исследование каждого инструмента: поведение цены, профиль волатильности, подбор параметров (quantitative research)."],
-      ["Для кого", "Хедж-фонды, family office, инвестиционные фонды, проп-трейдинговые компании."]
+      ["Что требуется", "Отдельное исследование каждого инструмента и подбор параметров (quantitative research)."],
+      ["Для кого", "Хедж-фонды, Family Office, Инвестиционные фонды, Проп-трейдинговые компании."]
     ],
     fut: { title: "Фьючерсы", note: "CME Group · Eurex", idx: "Индексы", met: "Металлы и нефть", fx: "Валюты", bond: "Облигации" },
     opt: { title: "Опционы 0DTE", note: "Биржи США · клиринг OCC", idx: "Индексы", etf: "ETF", stk: "Акции" },
@@ -887,8 +887,7 @@ function renderIntro() {
   cells.push([X.termsLabel, X.terms.map(t => `<p class="sp"><i>${t[0]}</i><b>${t[1]}</b></p>`).join("")]);
   $("cap").innerHTML = cells.map(c => `<div><span>${c[0]}</span>${c[1]}</div>`).join("");
   const th = X.theses.map(t => `<div class="th"><span>${t[0]}</span><p>${t[1]}</p></div>`).join("");
-  const col = c => { const tx = X[c.key]; return `<div class="uc"><div class="uh"><span>${tx.title}</span><i>${tx.note}</i></div>${c.rows.map(r => `<div class="ur"><span class="rl2">${tx[r[0]]}</span><span class="rt">${r[1].map(x => `<span class="ui">${x}</span>`).join("")}${r[2] ? `<span class="ui more">${X.more}</span>` : ""}</span></div>`).join("")}</div>`; };
-  $("insts").innerHTML = th + `<div class="us-t">${X.scaleCaption}</div><div class="ug">${CONFIG.universe.map(col).join("")}</div>`;
+  $("insts").innerHTML = th;   // таблицы с тикерами (CONFIG.universe) и подпись над ними пока не показываются
 }
 function paintStatus() {   // строка под суммой и строка ошибки зависят от языка
   const X = L();
